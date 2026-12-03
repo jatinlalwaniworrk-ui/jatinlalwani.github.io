@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grow up with Jatin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, flirty reply to her 5-slide pitch; a game, not a form
+   IDEA: a walk down the road of Jatin's life, one stop per chapter
+   PICTURE: side-scrolling illustrated road; a little Jatin who grows as he walks
+   COLOUR and TYPE: her deck's plum, teal, pink, cream, lavender; Fredoka + Nunito
+   LAYOUT: phone first; scene on top, chat card and big tap targets below */
+:root{--plum:#2E1A47;--teal:#5E918F;--pink:#E06A8E;--blush:#F6C1CF;--cream:#FBEFD5;--lav:#D9C6E0;--lav2:#BFA6CF;
+  --bg:#2E1A47;--card:#FFF8EC;--ink:#2E1A47;--soft:#6b5a7e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.app{position:relative;max-width:480px;height:100dvh;margin:0 auto;display:flex;flex-direction:column;background:var(--cream);overflow:hidden;
+  padding-bottom:env(safe-area-inset-bottom)}
+@media(min-width:520px){.app{height:min(100dvh,900px);margin-top:max(0px,calc((100dvh - 900px)/2));border-radius:28px;box-shadow:0 30px 80px #0007}}
+.top{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:8px;padding:calc(10px + env(safe-area-inset-top)) 12px 0;pointer-events:none}
+.chip{background:#fff9;backdrop-filter:blur(6px);border-radius:99px;padding:5px 12px;font:600 14px Fredoka,sans-serif;color:var(--plum);white-space:nowrap}
+.scene{position:relative;flex:0 0 44%;min-height:230px;overflow:hidden}
+.scene svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sky{transition:fill 1.8s}
+#world,#far{transition:transform 1.8s cubic-bezier(.45,.05,.35,1)}
+#grow{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1.8s ease}
+.leg,.arm{transform-box:fill-box;transform-origin:50% 0}
+.walking .legL{animation:sw .45s infinite alternate ease-in-out}.walking .legR{animation:sw .45s infinite alternate-reverse ease-in-out}
+.walking .armL{animation:sw .45s infinite alternate-reverse ease-in-out}.walking .armR{animation:sw .45s infinite alternate ease-in-out}
+.walking #bob{animation:bob .225s infinite alternate ease-in-out}
+@keyframes sw{from{transform:rotate(24deg)}to{transform:rotate(-24deg)}}
+@keyframes bob{to{transform:translateY(-3px)}}
+.wave .armR{animation:wv .5s 3 alternate ease-in-out}
+@keyframes wv{from{transform:rotate(-150deg)}to{transform:rotate(-120deg)}}
+.acc{opacity:0;transition:opacity .6s}.acc.on{opacity:1}
+#stars{transition:opacity 1.8s}
+.heart{position:absolute;font-size:22px;animation:up 1.4s ease-out forwards;pointer-events:none}
+@keyframes up{from{transform:translateY(0) scale(.6);opacity:1}to{transform:translateY(-140px) scale(1.2);opacity:0}}
+.panel{flex:1;overflow-y:auto;padding:16px 16px 22px;background:var(--cream);border-top:4px solid var(--plum)}
+.bubble{position:relative;background:var(--card);border:2px solid var(--plum);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:4px 4px 0 var(--plum)}
+.who{font:600 13px Fredoka,sans-serif;color:var(--teal);margin-bottom:2px}
+.say{margin:0;font:600 19px/1.3 Fredoka,sans-serif;color:var(--plum);text-wrap:balance}
+.dots span{display:inline-block;width:8px;height:8px;margin-right:4px;border-radius:50%;background:var(--lav2);animation:dt .9s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dt{50%{transform:translateY(-5px);background:var(--pink)}}
+.opts{display:grid;gap:9px;margin-top:14px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opt{min-height:52px;padding:10px 14px;border:2px solid var(--plum);border-radius:16px;background:#fff;color:var(--plum);font:700 16px Nunito,sans-serif;text-align:left;cursor:pointer;transition:transform .12s,background .2s}
+.two .opt{text-align:center;font:600 18px Fredoka,sans-serif;min-height:72px}
+.opt:active{transform:scale(.97)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible,.feel:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.opt.no{background:#efe6f2;color:#9b8aa9;border-color:#c9b8d4;text-decoration:line-through;cursor:default}
+.opt.yes{background:var(--teal);border-color:var(--teal);color:#fff}
+.opt.pick{background:var(--blush)}
+.opt[disabled]{cursor:default}
+.shake{animation:sh .35s}@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{margin-top:12px}
+.note{border-radius:16px;padding:11px 14px;font-weight:700;line-height:1.4}
+.note.good{background:#dcefe9;color:#1f4f4c}.note.bad{background:#fbe1e8;color:#7a2441}.note.info{background:#ece2f2;color:var(--plum)}
+.note b{font-family:Fredoka,sans-serif;font-weight:600}
+.story{margin-top:8px;background:#fff;border:2px dashed var(--lav2);border-radius:16px;padding:10px 14px;font-weight:700;color:var(--soft)}
+.story b{color:var(--plum)}
+.btn{display:block;width:100%;margin-top:14px;min-height:54px;border:0;border-radius:99px;background:var(--plum);color:var(--cream);font:600 18px Fredoka,sans-serif;cursor:pointer;text-align:center;text-decoration:none;line-height:54px;box-shadow:0 4px 0 #170c26}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #170c26}
+.btn.pink{background:var(--pink);box-shadow:0 4px 0 #a83c60}
+.btn.ghost{background:transparent;color:var(--plum);box-shadow:none;border:2px solid var(--plum);line-height:50px}
+h1{font:700 36px/1.05 Fredoka,sans-serif;margin:4px 0 6px;color:var(--plum);text-wrap:balance}
+h1 em{font-style:normal;color:var(--teal)}
+.lead{margin:0 0 12px;font-weight:700;color:var(--soft)}
+.rules{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:7px}
+.rules li{background:#fff;border-radius:14px;padding:9px 12px;font-weight:700;border:2px solid var(--lav)}
+.rules b{color:var(--pink)}
+label{display:block;font:600 15px Fredoka,sans-serif;margin-bottom:6px}
+input,textarea{width:100%;font:700 16px Nunito,sans-serif;border:2px solid var(--plum);border-radius:14px;padding:12px 14px;background:#fff;color:var(--plum)}
+textarea{min-height:84px;resize:vertical}
+.big{font:700 clamp(54px,18vw,76px)/1 Fredoka,sans-serif;color:var(--plum);margin:6px 0 2px}
+.big small{font-size:.35em;color:var(--soft)}
+.meter{height:16px;border-radius:99px;background:#eadff0;overflow:hidden;margin:8px 0 6px;position:relative}
+.meter i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width 1.4s cubic-bezier(.3,1.2,.4,1)}
+.meter s{position:absolute;top:-3px;bottom:-3px;left:70%;width:3px;background:var(--plum);border-radius:2px}
+.recap{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-weight:700;font-size:15px}
+.recap li{display:flex;justify-content:space-between;gap:10px;background:#fff;border-radius:12px;padding:7px 12px}
+.recap span:last-child{white-space:nowrap}
+.feels{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 12px}
+.feel{min-height:44px;padding:8px 14px;border-radius:99px;border:2px solid var(--plum);background:#fff;color:var(--plum);font:700 15px Nunito,sans-serif;cursor:pointer}
+.feel[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.small{font-size:13px;color:var(--soft);font-weight:700;margin-top:10px;text-align:center}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font:600 13px Fredoka,sans-serif;margin-left:6px;vertical-align:2px}
+.tag.y{background:var(--teal);color:#fff}.tag.n{background:var(--pink);color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div class="top"><span class="chip" id="stopChip">Grow up with Jatin</span><span class="chip" id="scoreChip">Score 0</span></div>
+  <div class="scene" id="scene">
+    <svg viewBox="0 0 360 300" preserveAspectRatio="xMidYMax slice" aria-label="Little Jatin walking down the road of his life">
+      <rect id="sky" width="360" height="300" fill="#F9D9C9"/>
+      <g id="stars" opacity="0"></g>
+      <g id="sun"><circle cx="300" cy="62" r="26" fill="#FFE6A8"/><circle cx="300" cy="62" r="38" fill="#FFE6A8" opacity=".35"/></g>
+      <g id="far"></g>
+      <g id="world"></g>
+      <g id="guy" transform="translate(112 252)">
+        <ellipse cx="0" cy="2" rx="22" ry="5" fill="#2E1A47" opacity=".18"/>
+        <g id="grow"><g id="bob">
+          <g class="acc" id="aBag"><rect x="-27" y="-80" width="16" height="30" rx="6" fill="#E06A8E"/><rect x="-24" y="-74" width="10" height="8" rx="3" fill="#F6C1CF"/></g>
+          <g class="leg legL"><rect x="-11" y="-42" width="10" height="40" rx="4" fill="#2E1A47"/><ellipse cx="-4" cy="-1" rx="9" ry="5" fill="#E06A8E"/></g>
+          <g class="leg legR"><rect x="1" y="-42" width="10" height="40" rx="4" fill="#3d2860"/><ellipse cx="8" cy="-1" rx="9" ry="5" fill="#E06A8E"/></g>
+          <g class="arm armL"><rect x="-23" y="-80" width="8" height="34" rx="4" fill="#5E918F"/><circle cx="-19" cy="-45" r="5" fill="#E2AE88"/></g>
+          <rect x="-17" y="-84" width="34" height="46" rx="12" fill="#5E918F"/>
+          <path d="M-6 -84 L0 -76 L6 -84 Z" fill="#FBEFD5"/>
+          <g class="acc" id="aTie"><path d="M-3 -77 L3 -77 L5 -56 L0 -50 L-5 -56 Z" fill="#E06A8E"/></g>
+          <rect x="-5" y="-92" width="10" height="9" fill="#E2AE88"/>
+          <circle cx="0" cy="-104" r="17" fill="#E2AE88"/>
+          <path d="M-17 -106 C-18 -126 16 -128 17 -108 C12 -116 2 -118 -6 -114 C-10 -112 -14 -110 -17 -106 Z" fill="#2b1a14"/>
+          <circle cx="-6" cy="-103" r="2.2" fill="#2E1A47"/><circle cx="7" cy="-103" r="2.2" fill="#2E1A47"/>
+          <path d="M-5 -96 Q1 -91 7 -96" stroke="#2E1A47" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <circle cx="-11" cy="-97" r="3" fill="#F2A2B6" opacity=".7"/><circle cx="12" cy="-97" r="3" fill="#F2A2B6" opacity=".7"/>
+          <g class="acc" id="aCap"><path d="M-20 -118 L0 -127 L20 -118 L0 -110 Z" fill="#2E1A47"/><path d="M14 -116 L16 -104" stroke="#E06A8E" stroke-width="2"/></g>
+          <g class="arm armR"><rect x="15" y="-80" width="8" height="34" rx="4" fill="#5E918F"/><circle cx="19" cy="-45" r="5" fill="#E2AE88"/></g>
+          <g class="acc" id="aCase"><rect x="20" y="-46" width="26" height="30" rx="5" fill="#E06A8E"/><rect x="28" y="-51" width="10" height="6" rx="2" fill="none" stroke="#2E1A47" stroke-width="2"/><rect x="20" y="-34" width="26" height="4" fill="#F6C1CF"/></g>
+        </g></g>
+        <g class="acc" id="aBall"><circle cx="28" cy="-8" r="8" fill="#fff" stroke="#2E1A47" stroke-width="1.5"/><path d="M28 -12 l3.5 2.5 -1.3 4 h-4.4 l-1.3 -4 Z" fill="#2E1A47"/></g>
+      </g>
+    </svg>
+  </div>
+  <div class="panel" id="panel" aria-live="polite"></div>
+</div>
+<form name="her-answers" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input name="bot-field"><input name="name"><input name="stage"><input name="quiz_score"><input name="compat_score"><input name="feel"><textarea name="in_her_words"></textarea><textarea name="full_answers"></textarea>
+</form>
+
+<script>
+{
+/* ---------- Settings ---------- */
+const JATIN_WA = ""; // e.g. "4915112345678" (country code, no +). Empty = she picks the chat.
+const FORM_EMAIL = ""; // your email: her answers get emailed to you via formsubmit.co (works on GitHub Pages)
+const PASS = 70;
+const ON_NETLIFY = /netlify\.app$/.test(location.hostname);
+const AUTOSAVE = !!FORM_EMAIL || ON_NETLIFY;
+
+/* ---------- Content ---------- */
+const STOPS = [
+ {tag:"Day one", sky:"#F9D9C9", scale:.55, say:"Stop one: the day I showed up. Which city was I born in?",
+  opts:["Bombay","Ajmer","Berlin"], ans:1, hint:"Think Rajasthan. Not Maharashtra, not Germany.",
+  quip:{0:"Bombay had me for 5 years, but it didn't get me first.",2:"Berlin gets me eventually. Not on day one though."},
+  story:"<b>Ajmer, Rajasthan.</b> Then life went on tour: <b>Bombay for 5 years</b>, <b>Berlin for 3</b>, back home for about 6 months now, and back to Berlin in April."},
+ {tag:"Little me", sky:"#DDEBEA", scale:.62, acc:["aBall"], say:"Little me had exactly one obsession. What was it?",
+  opts:["Cricket & Sachin","Football & Messi","F1 & Schumacher","Video games"], ans:1, hint:"Round ball. Kicked, not bowled.",
+  quip:{0:"Very Indian of you. Wrong though. My heart went to a short guy from Argentina.",2:"Fast guess. Wrong.",3:"A safe bet for most boys. Not this one."},
+  story:"<b>Football and Messi.</b> Been a fan since I was tiny, and I'm still not over it."},
+ {tag:"School", sky:"#E6D8EC", scale:.72, acc:["aBag"], say:"Then came boarding school. Which one?",
+  opts:["The Doon School","Scindia School","Mayo College"], ans:2, hint:"It's in the same city I was born in.",
+  quip:{0:"Dehradun? Too far from home for this kid.",1:"Gwalior? Close-ish on the map. Wrong on the answer."},
+  story:"<b>Mayo College, Ajmer.</b> Same city I was born in. Blazers, assemblies, and a main building that looks like a palace."},
+ {tag:"Teen", sky:"#D3E6E3", scale:.82, acc:["aBall"], say:"Two sports have my heart. Which two?",
+  opts:["Football & Tennis","Cricket & Badminton","Football & Cricket","Tennis & Squash"], ans:0, hint:"One you already know. The other has a net and very white outfits.",
+  quip:{1:"Not even close, but I respect the confidence.",2:"Half right. Cricket's out.",3:"Half right. Squash who?"},
+  story:"<b>Football and tennis.</b> I love both, but I only play one. Which one? That's a question for a real date."},
+ {tag:"College", sky:"#F4DDB2", scale:.92, acc:["aBag"], say:"Off to Bombay for college. Where, and what did I study?",
+  opts:["St. Xavier's · BMS","Jai Hind · BFM","HR College · BAF","NMIMS · BBA"], ans:1, hint:"The college has a very patriotic name.",
+  quip:{0:"Good college, wrong guy.",2:"Close neighbourhood, wrong building.",3:"Nope. No BBA here."},
+  story:"<b>Jai Hind College, Bachelor of Financial Markets.</b> Churchgate, vada pav, and pretending I understood derivatives."},
+ {tag:"The dream", sky:"#E2D3EA", scale:1, acc:["aTie","aCap"], say:"Back then, what did I want to be when I grew up?",
+  opts:["Pilot","Consultant","Cricketer","Chef"], ans:1, hint:"Suits, slides, and saying “let's circle back”.",
+  quip:{0:"I like flying. As a passenger.",2:"Were you not listening at stop two? Football guy.",3:"I can make Maggi. That's the whole menu."},
+  story:"<b>A consultant.</b> Suits, decks, frameworks, the full thing. Hold that thought."},
+ {tag:"Plot twist", sky:"#F8CFDA", scale:1, acc:["aTie"], say:"Plot twist. What do I actually do now?",
+  opts:["Management consultant","Investment banker","I sell sex toys","Run a café"], ans:2, hint:"It's the option you think I'm joking about.",
+  quip:{0:"That was the plan. Life had other ideas.",1:"BFM would be proud. Still wrong.",3:"Cute, but no."},
+  story:"<b>I sell sex toys.</b> Yes, really. Wanted to be a consultant, ended up in the pleasure business. Look at life."},
+ {tag:"Today", sky:"#CFDBEE", scale:1, acc:["aCase"], say:"Last stop. Where do I live now?",
+  opts:["Bombay","Ajmer","Berlin","Amsterdam"], ans:2, hint:"Remember the tour from stop one?",
+  quip:{0:"Bombay had me for 5 years. Not anymore.",1:"That's where it started, not where I am now.",3:"Right continent, wrong canals."},
+  story:"<b>Berlin.</b> Currently on a little India break, back in Berlin in April."}
+];
+const NIGHT = {tag:"Compatibility", sky:"#2E1A47", scale:1};
+
+const COMPAT = [
+ {a:"Calls",b:"Texts",me:1,mine:"Texts till April, calls after",
+  yes:"Same. Texts it is, until April. Then I'm calling.",no:"Bold. Calls unlock in April. Texts until then?"},
+ {a:"Memes",b:"Reels",me:0,mine:"Memes",
+  yes:"Memes are a love language. Reels are just memes that won't stop talking.",no:"I send memes, you send reels, we meet in the middle at “lol”."},
+ {a:"Plan everything",b:"Go with the flow",me:1,mine:"Go with the flow",
+  yes:"Two go-with-the-flow people. Nobody will ever book anything. Iconic.",no:"Perfect. You're the itinerary, I'm the plot twist."},
+ {a:"Night owl",b:"Early bird",me:1,mine:"Early bird",
+  yes:"Early birds. We'll be insufferable at brunch.",no:"You're up when I'm asleep and the other way round. Someone's always awake to reply."},
+ {a:"Road trip",b:"Cozy night in",me:1,mine:"Cozy night in",
+  yes:"Blanket, snacks, a stand-up special. You laugh at their jokes and mine.",no:"Road trip it is. I'll bring the cozy blanket for the car."},
+ {a:"Mountains",b:"Beach",me:1,mine:"Beach",
+  yes:"Beach people. Sunsets, sand in everything, zero regrets.",no:"Mountains? Fine. I carry the snacks up, you carry the conversation."}
+];
+const TIERS = [
+ "<b>0/6. A perfect opposite.</b> Honestly? Beautiful. You call, I text. You plan, I wing it. You're up at 2am, I'm up at 6, so someone's always awake. You pack for the mountains, I bring the beach towel. The best relationships aren't matching sets, they're balancing acts. We'd make an excellent seesaw.",
+ "<b>1/6. One thing in common.</b> Tiny foundation, very sturdy. Houses have been built on less. Everything else is just us taking turns being right.",
+ "<b>2/6. Two out of six.</b> That's two more than most people manage on a first conversation. The rest is a balancing act, and I've got good balance. I play football.",
+ "<b>3/6. Exactly half.</b> You bring half the vibe, I bring the other half. That's a whole vibe. That's maths.",
+ "<b>4/6. Strong match.</b> The other two give us something to argue about on the way to the beach.",
+ "<b>5/6. Nearly identical.</b> One disagreement to keep things interesting. Healthy. Scientific, even.",
+ "<b>6/6. Okay, this is suspicious.</b> Did you see my answers? Either way, I'm framing this."
+];
+const FEELS = ["Into it","Entertained","Intrigued","Need a rematch","Unconvinced but curious"];
+const YES1 = ["First try! Are you stalking me?","Correct. Suspiciously correct.","Nailed it. Who told you?","Yes! Gold star.","Correct. I'm a little impressed.","First try. Okay, show-off."];
+const YES2 = ["Got there on round two. Half points, full respect.","Second try counts. Half points.","There it is. Half points for persistence."];
+const NO2 = ["Two misses. Fair, we only just met.","Nope again. I'll let it slide. Once.","Strike two. Here's the real answer:"];
+
+/* ---------- State ---------- */
+let S;
+function reset(){S={i:-1,tries:0,pts:Array(STOPS.length).fill(0),picks:STOPS.map(()=>[]),name:S?S.name:"",c:[],ci:0,feel:"",note:""}}
+reset();
+
+/* ---------- Helpers ---------- */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const total=()=>S.pts.reduce((a,b)=>a+b,0);
+const fmt=n=>Math.round(n);
+const panel=$("panel");
+const nm=()=>S.name?esc(S.name):"you";
+function setScore(){$("scoreChip").textContent="Score "+fmt(total())+"/100"}
+function hearts(n=6){const sc=$("scene");for(let k=0;k<n;k++){const h=document.createElement("span");h.className="heart";h.textContent=k%2?"♥":"✦";h.style.left=(20+Math.random()*60)+"%";h.style.top=(45+Math.random()*25)+"%";h.style.color=k%2?"#E06A8E":"#5E918F";h.style.animationDelay=(k*0.08)+"s";sc.appendChild(h);setTimeout(()=>h.remove(),1800)}}
+
+/* ---------- Scene drawing ---------- */
+const W=360;
+function tree(x,s=1,c="#5E918F"){return `<g transform="translate(${x} 250) scale(${s})"><rect x="-4" y="-34" width="8" height="34" fill="#6b4a3a"/><circle cx="0" cy="-50" r="22" fill="${c}"/><circle cx="-10" cy="-42" r="13" fill="${c}"/><circle cx="12" cy="-44" r="14" fill="${c}"/><circle cx="-6" cy="-58" r="8" fill="#fff" opacity=".18"/></g>`}
+function lamp(x){return `<g transform="translate(${x} 250)"><rect x="-2" y="-70" width="4" height="70" fill="#2E1A47"/><rect x="-8" y="-78" width="16" height="10" rx="3" fill="#2E1A47"/><circle cx="0" cy="-66" r="6" fill="#FFE6A8"/></g>`}
+function sign(x,t){return `<g transform="translate(${x} 250)"><rect x="-2" y="-46" width="4" height="46" fill="#6b4a3a"/><rect x="-34" y="-62" width="68" height="22" rx="6" fill="#FBEFD5" stroke="#2E1A47" stroke-width="2"/><text x="0" y="-47" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="11" font-weight="600" fill="#2E1A47">${t}</text></g>`}
+const LAND=[
+ x=>`<g transform="translate(${x} 250)"><rect x="-34" y="-8" width="5" height="8" fill="#2E1A47"/><rect x="29" y="-8" width="5" height="8" fill="#2E1A47"/><rect x="-38" y="-40" width="76" height="34" rx="6" fill="#FBEFD5" stroke="#2E1A47" stroke-width="2.5"/>${[-26,-14,-2,10,22].map(b=>`<rect x="${b}" y="-38" width="3" height="30" fill="#BFA6CF"/>`).join("")}<path d="M-30 -14 Q0 -28 30 -14 L30 -8 L-30 -8 Z" fill="#F6C1CF"/><circle cx="-6" cy="-24" r="7" fill="#E2AE88"/><text x="-20" y="-70" font-size="16" fill="#E06A8E">✦</text><text x="18" y="-82" font-size="12" fill="#5E918F">✦</text><text x="0" y="-56" font-size="11" fill="#E06A8E">♥</text></g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="-46" y="-62" width="5" height="62" fill="#fff" stroke="#2E1A47" stroke-width="1.5"/><rect x="41" y="-62" width="5" height="62" fill="#fff" stroke="#2E1A47" stroke-width="1.5"/><rect x="-46" y="-64" width="92" height="5" fill="#fff" stroke="#2E1A47" stroke-width="1.5"/>${[-30,-15,0,15,30].map(v=>`<line x1="${v}" y1="-59" x2="${v}" y2="0" stroke="#fff" stroke-width="1.2" opacity=".85"/>`).join("")}${[-48,-34,-20].map(h=>`<line x1="-41" y1="${h}" x2="41" y2="${h}" stroke="#fff" stroke-width="1.2" opacity=".85"/>`).join("")}</g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="-62" y="-60" width="124" height="60" fill="#F3E2C2" stroke="#2E1A47" stroke-width="2"/>${[-48,-26,-4,18,40].map(a=>`<path d="M${a} 0 V-22 Q${a+7} -32 ${a+14} -22 V0 Z" fill="#E7C9A0" stroke="#2E1A47" stroke-width="1.5"/>`).join("")}<rect x="-16" y="-108" width="32" height="50" fill="#F3E2C2" stroke="#2E1A47" stroke-width="2"/><path d="M-20 -108 Q0 -134 20 -108 Z" fill="#E06A8E" stroke="#2E1A47" stroke-width="2"/><circle cx="0" cy="-90" r="9" fill="#fff" stroke="#2E1A47" stroke-width="2"/><path d="M0 -90 V-96 M0 -90 H4" stroke="#2E1A47" stroke-width="1.6"/><path d="M-62 -60 Q-50 -80 -38 -60 Z M38 -60 Q50 -80 62 -60 Z" fill="#5E918F" stroke="#2E1A47" stroke-width="1.5"/><path d="M0 -134 V-150" stroke="#2E1A47" stroke-width="2"/><path d="M0 -150 L14 -146 L0 -142 Z" fill="#E06A8E"/></g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="-50" y="-30" width="4" height="30" fill="#2E1A47"/><rect x="46" y="-30" width="4" height="30" fill="#2E1A47"/><rect x="-46" y="-28" width="92" height="20" fill="#fff" opacity=".7" stroke="#2E1A47" stroke-width="1.5"/>${[-36,-24,-12,0,12,24,36].map(v=>`<line x1="${v}" y1="-28" x2="${v}" y2="-8" stroke="#2E1A47" stroke-width=".8"/>`).join("")}<line x1="-46" y1="-18" x2="46" y2="-18" stroke="#2E1A47" stroke-width=".8"/><rect x="-46" y="-30" width="92" height="4" fill="#fff" stroke="#2E1A47" stroke-width="1"/><g transform="translate(26 -66) rotate(28)"><ellipse cx="0" cy="0" rx="13" ry="17" fill="none" stroke="#E06A8E" stroke-width="4"/><rect x="-2.5" y="16" width="5" height="22" rx="2" fill="#2E1A47"/></g><circle cx="-18" cy="-60" r="7" fill="#E8F06A" stroke="#2E1A47" stroke-width="1.2"/></g>`,
+ x=>`<g transform="translate(${x} 250)">${[[-80,60],[-58,92],[-34,74],[-10,118],[16,84],[40,104],[64,70]].map(([bx,h])=>`<rect x="${bx}" y="${-h-12}" width="22" height="${h}" fill="#BFA6CF" stroke="#2E1A47" stroke-width="1.2"/>${Array.from({length:Math.floor(h/16)},(_,r)=>`<rect x="${bx+5}" y="${-h-6+r*16}" width="4" height="6" fill="#FFE6A8"/><rect x="${bx+13}" y="${-h-6+r*16}" width="4" height="6" fill="#FFE6A8"/>`).join("")}`).join("")}<rect x="-86" y="-14" width="170" height="3" fill="#2E1A47"/><g><rect x="-80" y="-36" width="70" height="22" rx="5" fill="#8C2E3E" stroke="#2E1A47" stroke-width="1.5"/><rect x="-80" y="-24" width="70" height="5" fill="#F2C94C"/>${[-74,-60,-46,-32].map(w=>`<rect x="${w}" y="-33" width="9" height="7" rx="1.5" fill="#FBEFD5"/>`).join("")}</g></g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="-26" y="-150" width="52" height="150" fill="#5E918F" stroke="#2E1A47" stroke-width="2"/>${Array.from({length:9},(_,r)=>[-18,-4,10].map(c=>`<rect x="${c}" y="${-140+r*16}" width="9" height="10" fill="#DDEBEA" opacity=".9"/>`).join("")).join("")}<g transform="translate(-64 -118)"><circle cx="0" cy="0" r="18" fill="#fff"/><circle cx="16" cy="-6" r="14" fill="#fff"/><circle cx="-14" cy="-4" r="12" fill="#fff"/><rect x="-6" y="-8" width="20" height="14" rx="3" fill="#2E1A47"/><rect x="0" y="-12" width="8" height="5" rx="1.5" fill="none" stroke="#2E1A47" stroke-width="2"/><circle cx="20" cy="22" r="4" fill="#fff"/><circle cx="26" cy="32" r="2.5" fill="#fff"/></g></g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="-34" y="-50" width="68" height="50" rx="4" fill="#E06A8E" stroke="#2E1A47" stroke-width="2"/><rect x="-38" y="-60" width="76" height="14" rx="4" fill="#F6C1CF" stroke="#2E1A47" stroke-width="2"/><rect x="-5" y="-60" width="10" height="60" fill="#FBEFD5"/><path d="M0 -60 C-22 -84 -30 -62 0 -60 C30 -62 22 -84 0 -60 Z" fill="#FBEFD5" stroke="#2E1A47" stroke-width="2"/><text x="-4" y="-96" font-family="Fredoka,sans-serif" font-size="40" font-weight="700" fill="#2E1A47">?</text><text x="-46" y="-80" font-size="14" fill="#5E918F">✦</text><text x="34" y="-92" font-size="16" fill="#E06A8E">✦</text></g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="-4" y="-90" width="8" height="90" fill="#2E1A47"/><rect x="-46" y="-118" width="92" height="34" rx="6" fill="#2E1A47"/><text x="0" y="-104" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="10" font-weight="600" fill="#F2C94C">DEPARTURES</text><rect x="-38" y="-98" width="76" height="3" rx="1" fill="#F6C1CF"/><rect x="-38" y="-92" width="50" height="3" rx="1" fill="#F6C1CF"/><g transform="translate(-30 -168) rotate(-12)"><path d="M-30 0 Q-30 -6 -22 -6 L24 -6 Q34 -4 36 0 Q34 4 24 6 L-22 6 Q-30 6 -30 0 Z" fill="#fff" stroke="#2E1A47" stroke-width="1.5"/><path d="M-4 -5 L-14 -24 L-6 -24 L10 -5 Z M-4 5 L-14 22 L-6 22 L10 5 Z M-26 -4 L-32 -14 L-26 -14 L-20 -4 Z" fill="#5E918F" stroke="#2E1A47" stroke-width="1.2"/></g></g>`,
+ x=>`<g transform="translate(${x} 250)"><rect x="40" y="-96" width="4" height="96" fill="#FBEFD5"/><circle cx="42" cy="-100" r="9" fill="#FFE6A8"/><circle cx="42" cy="-100" r="26" fill="#FFE6A8" opacity=".18"/><rect x="-46" y="-28" width="80" height="7" rx="3" fill="#E06A8E"/><rect x="-46" y="-46" width="80" height="7" rx="3" fill="#E06A8E"/><rect x="-40" y="-21" width="5" height="21" fill="#FBEFD5"/><rect x="24" y="-21" width="5" height="21" fill="#FBEFD5"/><path d="M-70 -130 Q-20 -112 30 -132" stroke="#FBEFD5" stroke-width="1" fill="none"/>${[-60,-44,-28,-12,4,20].map((lx,k)=>`<circle cx="${lx}" cy="${-125+Math.sin(k)*3}" r="3" fill="${k%2?"#F6C1CF":"#FFE6A8"}"/>`).join("")}</g>`
+];
+function drawWorld(){
+  const n=STOPS.length+1;let g=`<rect x="-200" y="250" width="${W*n+600}" height="60" fill="#BFA6CF"/><rect x="-200" y="246" width="${W*n+600}" height="14" fill="#F3E2C2"/>`;
+  for(let i=0;i<n;i++){const x=i*W;g+=tree(x+40,i%2?1.05:.9,i%2?"#7FAF9F":"#5E918F")+lamp(x+346)+LAND[i](x+262)+sign(x+166,i<STOPS.length?"Stop "+(i+1):"Bonus")}
+  for(let k=0;k<n*3;k++)g+=`<rect x="${k*120+10}" y="268" width="40" height="4" rx="2" fill="#FBEFD5" opacity=".6"/>`;
+  $("world").innerHTML=g;
+  let f="";for(let k=0;k<n*2+2;k++){const x=k*200-100;f+=`<path d="M${x} 250 Q${x+60} ${170+(k%3)*18} ${x+130} 250 Z" fill="#D9C6E0"/><path d="M${x+80} 250 Q${x+140} ${196+(k%2)*14} ${x+210} 250 Z" fill="#CDB6D9"/>`}
+  $("far").innerHTML=f;
+  let st="";for(let k=0;k<26;k++)st+=`<circle cx="${(k*67)%360}" cy="${(k*41)%150+10}" r="${k%3?1.2:2}" fill="#FBEFD5"/>`;$("stars").innerHTML=st;
+}
+function stageLook(st){
+  $("sky").setAttribute("fill",st.sky);
+  const night=st===NIGHT;$("stars").setAttribute("opacity",night?1:0);
+  $("sun").innerHTML=night?`<circle cx="300" cy="62" r="20" fill="#FBEFD5"/><circle cx="292" cy="56" r="20" fill="#2E1A47"/>`:`<circle cx="300" cy="62" r="26" fill="#FFE6A8"/><circle cx="300" cy="62" r="38" fill="#FFE6A8" opacity=".35"/>`;
+  $("grow").style.transform=`scale(${st.scale})`;
+  ["aBall","aBag","aTie","aCap","aCase"].forEach(a=>$(a).classList.toggle("on",(st.acc||[]).includes(a)));
+}
+function moveTo(idx,st,cb,fast){
+  const guy=$("guy");guy.classList.add("walking");
+  const dur=fast?700:1800;["world","far"].forEach(id=>$(id).style.transitionDuration=dur+"ms");
+  $("world").style.transform=`translateX(${-idx*W}px)`;$("far").style.transform=`translateX(${-idx*W*.35}px)`;
+  stageLook(st);
+  setTimeout(()=>{guy.classList.remove("walking");cb&&cb()},dur);
+}
+function wave(){const g=$("guy");g.classList.remove("wave");void g.offsetWidth;g.classList.add("wave")}
+
+/* ---------- Screens ---------- */
+function intro(){
+  $("stopChip").textContent="Grow up with Jatin";setScore();stageLook(STOPS[0]);
+  panel.innerHTML=`<h1>You made five slides. <em>I made a childhood.</em></h1>
+  <p class="lead">Walk with me through my life, from day one to today. Guess what happened at each stop.</p>
+  <ul class="rules"><li><b>8 stops</b>, one question each</li><li><b>2 tries</b> per question: first try 12.5 points, second try half</li><li>Score <b>70/100</b> to unlock the compatibility test</li>${AUTOSAVE?"<li>Your answers get sent to me as you finish each part. That's the whole point.</li>":""}</ul>
+  <form id="f"><label for="nm">First, what should I call you?</label><input id="nm" autocomplete="given-name" maxlength="30" placeholder="Your name" value="${esc(S.name)}">
+  <button class="btn pink" type="submit">Start walking</button></form>`;
+  $("f").addEventListener("submit",e=>{e.preventDefault();S.name=$("nm").value.trim();$("nm").blur();next()});
+  setTimeout(wave,500);
+}
+function typing(who,text,then){
+  panel.innerHTML=`<div class="bubble"><div class="who">${who}</div><p class="say"><span class="dots" aria-label="typing"><span></span><span></span><span></span></span></p></div><div id="body"></div>`;
+  panel.scrollTop=0;
+  setTimeout(()=>{panel.querySelector(".say").innerHTML=text;then&&then()},650);
+}
+function next(){
+  S.i++;S.tries=0;
+  if(S.i>=STOPS.length)return result();
+  const st=STOPS[S.i];
+  $("stopChip").textContent=`Stop ${S.i+1}/8 · ${st.tag}`;
+  panel.innerHTML=`<div class="bubble"><div class="who">Jatin</div><p class="say">${S.i?"Walking to the next stop…":"Let's go, "+nm()+"."}</p></div>`;
+  moveTo(S.i,st,ask,S.i===0);
+}
+function ask(){
+  const st=STOPS[S.i];
+  typing(`Jatin · Stop ${S.i+1} of 8`,(S.i===0?`Hi ${nm()}! `:"")+st.say,()=>{
+    $("body").innerHTML=`<div class="opts" id="opts">${st.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="fb" id="fb"></div>`;
+    $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(b&&!b.disabled)answer(+b.dataset.k,b)});
+  });
+}
+function answer(k,btn){
+  const st=STOPS[S.i];S.picks[S.i].push(k);
+  const fb=$("fb");const opts=[...document.querySelectorAll("#opts .opt")];
+  if(k===st.ans){
+    S.pts[S.i]=S.tries===0?12.5:6.25;btn.classList.add("yes");opts.forEach(o=>o.disabled=true);
+    fb.innerHTML=`<div class="note good"><b>${S.tries===0?pick(YES1):pick(YES2)}</b> +${S.tries===0?"12.5":"6.25"}</div><div class="story">${st.story}</div>`;
+    hearts(S.tries===0?8:4);done();
+  }else if(S.tries===0){
+    S.tries=1;btn.classList.add("no","shake");btn.disabled=true;
+    fb.innerHTML=`<div class="note bad">${esc(st.quip[k]||"Nope.")} <b>One more try.</b></div><div class="story"><b>Hint:</b> ${esc(st.hint)}</div>`;
+  }else{
+    btn.classList.add("no","shake");opts.forEach(o=>o.disabled=true);opts[st.ans].classList.add("yes");
+    fb.innerHTML=`<div class="note bad">${esc(st.quip[k]||"")} <b>${pick(NO2)}</b></div><div class="story">${st.story}</div>`;done();
+  }
+  setScore();
+}
+function done(){
+  const last=S.i===STOPS.length-1;
+  const b=document.createElement("button");b.className="btn";b.textContent=last?"See my score":"Keep walking →";
+  b.onclick=next;$("fb").appendChild(b);setTimeout(()=>b.scrollIntoView({behavior:"smooth",block:"end"}),250);
+}
+function recapHTML(){
+  return `<ul class="recap">${STOPS.map((st,i)=>{const p=S.pts[i];return `<li><span>${i+1}. ${esc(st.tag)}</span><span>${p===12.5?"✓ 1st try":p?"✓ 2nd try":"✗ missed"}</span></li>`}).join("")}</ul>`;
+}
+function result(){
+  const t=total(),pass=t>=PASS;
+  $("stopChip").textContent=pass?"Cleared!":"So close";
+  panel.innerHTML=`<div class="who">Your score, ${nm()}</div><div class="big">${fmt(t)}<small>/100</small></div>
+  <div class="meter"><i id="mi"></i><s title="70 to pass"></s></div>
+  <div class="note ${pass?"good":"bad"}">${pass?(t>=90?"<b>You basically raised me.</b> Compatibility test unlocked.":"<b>Passed. You've officially grown up with me.</b> Compatibility test unlocked."):`<b>That's a stranger's score.</b> Which is fair, we only just met. You need 70 to unlock the compatibility test.`}</div>
+  ${recapHTML()}
+  ${pass?`<button class="btn pink" id="go">Take the compatibility test</button>`:`<button class="btn pink" id="again">Grow up with me again</button><button class="btn ghost" id="conf">Confess this score to Jatin</button>`}`;
+  setTimeout(()=>$("mi").style.width=t+"%",60);save("Finished life quiz",false);
+  if(pass){hearts(10);$("go").onclick=compatStart}else{$("again").onclick=()=>{const n=S.name;reset();S.name=n;next()};$("conf").onclick=()=>sendScreen(false)}
+}
+function compatStart(){
+  $("stopChip").textContent="Bonus · Compatibility";
+  panel.innerHTML=`<div class="bubble"><div class="who">Jatin</div><p class="say">One more walk. Your test, my answers.</p></div>`;
+  moveTo(STOPS.length,NIGHT,()=>{S.ci=0;S.c=[];compatAsk()});
+}
+function compatAsk(){
+  const q=COMPAT[S.ci];
+  typing(`Your compatibility test · ${S.ci+1}/6`,`${esc(q.a)} or ${esc(q.b)}?`,()=>{
+    $("body").innerHTML=`<div class="opts two" id="opts"><button class="opt" data-k="0">${esc(q.a)}</button><button class="opt" data-k="1">${esc(q.b)}</button></div><div class="fb" id="fb"></div>`;
+    $("opts").addEventListener("click",e=>{const b=e.target.closest(".opt");if(!b||b.disabled)return;
+      const k=+b.dataset.k,m=k===q.me;S.c[S.ci]=k;document.querySelectorAll("#opts .opt").forEach(o=>o.disabled=true);b.classList.add("pick");
+      $("fb").innerHTML=`<div class="note ${m?"good":"info"}"><b>Me: ${esc(q.mine)}</b><span class="tag ${m?"y":"n"}">${m?"match":"no match"}</span><br>${esc(m?q.yes:q.no)}</div>`;
+      if(m)hearts(5);
+      const nb=document.createElement("button");nb.className="btn";nb.textContent=S.ci<5?"Next →":"Reveal our score";
+      nb.onclick=()=>{S.ci++;S.ci<6?compatAsk():compatResult()};$("fb").appendChild(nb);setTimeout(()=>nb.scrollIntoView({behavior:"smooth",block:"end"}),200);
+    });
+  });
+}
+function save(stage,full){
+  if(!AUTOSAVE)return;
+  const d={name:S.name||"(no name)",stage,quiz_score:fmt(total())+"/100",
+    compat_score:S.c.length===6?cScore()+"/6":"-",feel:S.feel||"-",in_her_words:S.note||"-",full_answers:message(full)};
+  try{
+    if(FORM_EMAIL){fetch("https://formsubmit.co/ajax/"+encodeURIComponent(FORM_EMAIL),{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},
+      body:JSON.stringify({...d,_subject:`Grow up with Jatin: ${d.name} · ${stage}`,_template:"table",_captcha:"false"})}).catch(()=>{})}
+    else{fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams({"form-name":"her-answers",...d}).toString()}).catch(()=>{})}
+  }catch(e){}
+}
+const cScore=()=>S.c.reduce((a,k,i)=>a+(k===COMPAT[i].me?1:0),0);
+function compatResult(){
+  const c=cScore();$("stopChip").textContent=`Compatibility ${c}/6`;
+  panel.innerHTML=`<div class="who">Our compatibility</div><div class="big">${c}<small>/6</small></div>
+  <div class="meter"><i id="mi" style="background:var(--pink)"></i></div>
+  <div class="note info">${TIERS[c]}</div>`;
+  setTimeout(()=>$("mi").style.width=(c/6*100)+"%",60);if(c>=4)hearts(12);save("Finished compatibility test",true);
+  const b=document.createElement("button");b.className="btn pink";b.textContent="Okay, but how do you feel?";b.onclick=()=>sendScreen(true);
+  panel.appendChild(b);
+}
+function message(full){
+  const L=[];L.push(`Hey Jatin! It's ${S.name||"her"} \u{1F44B}`);L.push(`I played "Grow up with Jatin".`);L.push("");
+  L.push(`Life quiz: ${fmt(total())}/100 ${total()>=PASS?"✅ cleared":"❌ not cleared (yet)"}`);
+  STOPS.forEach((st,i)=>{const p=S.pts[i];const g=S.picks[i].map(k=>st.opts[k]).join(" → ")||"-";L.push(`${i+1}. ${st.tag}: ${g} ${p===12.5?"✓":p?"✓ (2nd try)":"✗"}`)});
+  if(full){L.push("");L.push(`Compatibility: ${cScore()}/6`);COMPAT.forEach((q,i)=>{const k=S.c[i];L.push(`• ${q.a} vs ${q.b}: I picked ${k===0?q.a:q.b} ${k===q.me?"✓":"✗"}`)})}
+  L.push("");L.push(`How I feel: ${S.feel||"(didn't pick)"}`);if(S.note)L.push(`"${S.note}"`);
+  return L.join("\n");
+}
+function sendScreen(full){
+  $("stopChip").textContent="Last step";
+  panel.innerHTML=`<div class="bubble"><div class="who">Jatin</div><p class="say">${full?"So, how do you feel about this result?":"Bold move. How do you feel about it?"}</p></div>
+  <div class="feels" id="feels">${FEELS.map(f=>`<button class="feel" aria-pressed="false">${f}</button>`).join("")}</div>
+  <label for="tx">Say it in your own words (optional)</label><textarea id="tx" maxlength="400" placeholder="Be honest. Or flattering. Ideally both."></textarea>
+  <a class="btn pink" id="wa" href="#" target="_blank" rel="noopener">Send my answers to Jatin</a>
+  <button class="btn ghost" id="cp">Copy my answers instead</button>
+  <p class="small" id="hint">${AUTOSAVE?"Your answers are already on their way to me. This button also sends them on WhatsApp.":"This opens WhatsApp with your answers written out. Just hit send."}</p>`;
+  const upd=()=>{S.note=$("tx").value.trim();const txt=encodeURIComponent(message(full));$("wa").href=JATIN_WA?`https://wa.me/${JATIN_WA}?text=${txt}`:`https://wa.me/?text=${txt}`};
+  $("feels").addEventListener("click",e=>{const b=e.target.closest(".feel");if(!b)return;document.querySelectorAll(".feel").forEach(x=>x.setAttribute("aria-pressed",x===b));S.feel=b.textContent;upd()});
+  $("tx").addEventListener("input",upd);upd();
+  let saved="";const fin=()=>{upd();const key=S.feel+"|"+S.note;if(key!==saved&&(S.feel||S.note)){saved=key;save("Shared how she feels",full)}};
+  $("tx").addEventListener("blur",fin);$("feels").addEventListener("click",()=>setTimeout(fin,0));
+  $("wa").addEventListener("click",()=>{fin();setTimeout(()=>{$("hint").textContent="Sent it? Then the ball's in my court now. \u{1F60C}"},800)});
+  $("cp").onclick=async()=>{fin();try{await navigator.clipboard.writeText(message(full));$("cp").textContent="Copied! Paste it to Jatin"}catch(e){$("cp").textContent="Couldn't copy, use the button above"}};
+}
+
+drawWorld();moveTo(0,STOPS[0],null,true);intro();
+}
+</script>
+</body>
+</html>
